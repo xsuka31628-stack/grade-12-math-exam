@@ -1,0 +1,1862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 12 Mathematics — Proctored Practice Exam</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --primary-light: #3b82f6;
+    --secondary: #0f172a;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --border: #cbd5e1;
+    --text: #1e293b;
+    --muted: #64748b;
+    --success: #16a34a;
+    --success-bg: #dcfce7;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --warning: #d97706;
+    --warning-bg: #fef3c7;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding-bottom: 50px;
+  }
+
+  sup, sub {
+    font-size: 0.75em;
+    line-height: 0;
+  }
+
+  .vec {
+    display: inline-block;
+    position: relative;
+    font-style: italic;
+  }
+
+  .vec::before {
+    content: "→";
+    position: absolute;
+    top: -0.68em;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 0.75em;
+    font-style: normal;
+    line-height: 1;
+  }
+
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    vertical-align: middle;
+    text-align: center;
+    font-size: 0.88em;
+    margin: 0 2px;
+  }
+
+  .frac > span:first-child {
+    border-bottom: 1px solid currentColor;
+    padding: 0 3px;
+  }
+
+  .frac > span:last-child {
+    padding: 0 3px;
+  }
+
+  /* Compact Top Header & Sticky Timer */
+  header {
+    background: linear-gradient(135deg, var(--secondary), var(--primary));
+    color: #fff;
+    padding: 8px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .header-title h1 {
+    font-size: 0.98rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    line-height: 1.25;
+  }
+
+  .header-title p {
+    font-size: 0.74rem;
+    color: #cbd5e1;
+    line-height: 1.2;
+  }
+
+  .timer-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.12);
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    flex-wrap: wrap;
+  }
+
+  .timer-display {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 1.05rem;
+    font-weight: bold;
+    color: #fde047;
+    line-height: 1;
+  }
+
+  .timer-display.urgent {
+    color: #f87171;
+    animation: pulse 1s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+
+  .progress-pill {
+    background: rgba(255,255,255,0.2);
+    padding: 2px 8px;
+    border-radius: 14px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .attempt-pill {
+    background: rgba(250, 204, 21, 0.25);
+    color: #fef08a;
+    border: 1px solid rgba(250, 204, 21, 0.4);
+    padding: 2px 8px;
+    border-radius: 14px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  /* Container */
+  .container {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 0 16px;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    border: 1px solid var(--border);
+    margin-bottom: 24px;
+  }
+
+  .start-screen {
+    text-align: center;
+    padding: 32px 24px;
+  }
+
+  .start-screen h2 {
+    color: var(--primary);
+    font-size: 1.7rem;
+    margin-bottom: 6px;
+  }
+
+  .start-screen h3 {
+    color: var(--secondary);
+    font-size: 1.12rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+    text-align: left;
+  }
+
+  .info-item {
+    background: var(--bg);
+    padding: 14px;
+    border-radius: 8px;
+    border-left: 4px solid var(--primary-light);
+  }
+
+  .info-item strong {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .info-item span {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--secondary);
+  }
+
+  .instructions-box {
+    text-align: left;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    font-size: 0.92rem;
+  }
+
+  .instructions-box h4 {
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+
+  .instructions-box ul {
+    padding-left: 20px;
+    color: var(--text);
+  }
+
+  .student-inputs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+
+  .student-inputs input {
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+    width: 260px;
+  }
+
+  /* Attempt Badge & Limit Box */
+  .attempt-banner {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #1e3a8a;
+    padding: 12px 18px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-weight: 600;
+    display: inline-block;
+  }
+
+  .attempt-banner.admin-mode {
+    background: #fef3c7;
+    border-color: #f59e0b;
+    color: #92400e;
+  }
+
+  .attempt-banner.locked {
+    background: var(--danger-bg);
+    border-color: #fca5a5;
+    color: #991b1b;
+  }
+
+  .login-error {
+    color: var(--danger);
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-top: 10px;
+  }
+
+  /* Buttons */
+  .btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  .btn-primary {
+    background: var(--primary-light);
+    color: #fff;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: var(--primary);
+  }
+
+  .btn-success {
+    background: var(--success);
+    color: #fff;
+  }
+
+  .btn-success:hover:not(:disabled) {
+    background: #15803d;
+  }
+
+  .btn-outline {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  .btn-outline:hover:not(:disabled) {
+    background: var(--bg);
+  }
+
+  /* History Table */
+  .history-section {
+    margin-top: 28px;
+    text-align: left;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+  }
+
+  .history-section h4 {
+    color: var(--secondary);
+    margin-bottom: 12px;
+    font-size: 1.05rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .history-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .history-table th, .history-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+
+  .history-table th {
+    background: var(--bg);
+    font-weight: 700;
+    color: var(--secondary);
+  }
+
+  .badge-pass {
+    background: var(--success-bg);
+    color: #166534;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.8rem;
+  }
+
+  .badge-fail {
+    background: var(--danger-bg);
+    color: #991b1b;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.8rem;
+  }
+
+  /* Navigation Tabs */
+  .nav-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+    background: var(--card);
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+
+  .nav-btn {
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+
+  .nav-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  /* Section Headers */
+  .section-banner {
+    background: var(--secondary);
+    color: #fff;
+    padding: 16px 20px;
+    border-radius: 10px;
+    margin: 28px 0 16px 0;
+  }
+
+  .section-banner h2 {
+    font-size: 1.2rem;
+  }
+
+  .section-banner p {
+    font-size: 0.9rem;
+    color: #cbd5e1;
+  }
+
+  .chapter-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 20px 0 12px 0;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--primary-light);
+  }
+
+  /* Question Cards */
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 16px;
+    transition: border-color 0.2s;
+  }
+
+  .q-card.answered {
+    border-left: 5px solid var(--primary-light);
+  }
+
+  .q-card.unanswered-highlight {
+    border: 2px solid var(--danger);
+    background: #fffafa;
+  }
+
+  .q-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .q-num {
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 1.05rem;
+  }
+
+  .q-marks {
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  .q-text {
+    font-size: 1rem;
+    margin-bottom: 14px;
+    color: var(--secondary);
+  }
+
+  .step-block {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 14px;
+    margin-top: 12px;
+  }
+
+  .step-title {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--primary);
+    margin-bottom: 10px;
+  }
+
+  .options-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  @media (min-width: 640px) {
+    .options-list.two-col {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .option-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    background: #fff;
+    transition: all 0.15s;
+    font-size: 0.95rem;
+  }
+
+  .option-label:hover {
+    background: #eff6ff;
+    border-color: var(--primary-light);
+  }
+
+  .option-label input[type="radio"] {
+    accent-color: var(--primary);
+    width: 17px;
+    height: 17px;
+    cursor: pointer;
+  }
+
+  /* Review States (Admin only) */
+  .option-label.correct-ans {
+    background: var(--success-bg) !important;
+    border-color: var(--success) !important;
+    color: #14532d;
+    font-weight: 600;
+  }
+
+  .option-label.wrong-ans {
+    background: var(--danger-bg) !important;
+    border-color: var(--danger) !important;
+    color: #7f1d1d;
+  }
+
+  .explanation-box {
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: #f0fdf4;
+    border-left: 4px solid var(--success);
+    border-radius: 6px;
+    font-size: 0.9rem;
+    color: #166534;
+    display: none;
+  }
+
+  .explanation-box.wrong-exp {
+    background: #fef2f2;
+    border-left-color: var(--danger);
+    color: #991b1b;
+  }
+
+  /* Quick Question Grid */
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .palette-item {
+    height: 34px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #fff;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .palette-item.done {
+    background: var(--primary-light);
+    color: #fff;
+    border-color: var(--primary-light);
+  }
+
+  .palette-item.partial {
+    background: var(--warning-bg);
+    color: var(--warning);
+    border-color: var(--warning);
+  }
+
+  /* Results Dashboard */
+  .result-card {
+    text-align: center;
+    border-top: 6px solid var(--primary);
+  }
+
+  .stat-boxes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+  }
+
+  .stat-box {
+    padding: 18px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+  }
+
+  .stat-box.correct {
+    background: var(--success-bg);
+    border-color: #86efac;
+    color: #14532d;
+  }
+
+  .stat-box.incorrect {
+    background: var(--danger-bg);
+    border-color: #fca5a5;
+    color: #7f1d1d;
+  }
+
+  .stat-box.percent {
+    background: #eff6ff;
+    border-color: #93c5fd;
+    color: #1e3a8a;
+  }
+
+  .stat-box .stat-val {
+    font-size: 2rem;
+    font-weight: 800;
+    display: block;
+    line-height: 1.2;
+  }
+
+  .stat-box .stat-lbl {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+
+  .breakdown-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    text-align: left;
+  }
+
+  .breakdown-table th, .breakdown-table td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .breakdown-table th {
+    background: var(--bg);
+    font-weight: 700;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  .submit-footer {
+    text-align: center;
+    margin-top: 32px;
+    padding: 24px;
+    background: var(--card);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+
+  .validation-msg {
+    color: var(--danger);
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 14px;
+    background: var(--danger-bg);
+    padding: 10px 16px;
+    border-radius: 8px;
+    display: inline-block;
+  }
+
+  .validation-msg.ready {
+    color: #166534;
+    background: var(--success-bg);
+  }
+
+  @media print {
+    header, .nav-bar, .submit-footer, #paletteCard, .btn {
+      display: none !important;
+    }
+    #startScreen {
+      display: none !important;
+    }
+  }
+
+  @media (max-width: 620px) {
+    #proctorCard > div:nth-of-type(2) { grid-template-columns: 1fr !important; }
+    #proctorVideo { max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-title">
+    <h1>BASIC EDUCATION HIGH SCHOOL AUNG CHAN THAR</h1>
+    <p>Grade 12 Mathematics (Ch 1–4, 7–9) Exam | 100 Marks | 2 Hours</p>
+  </div>
+  <div class="timer-box" id="timerBox">
+    <span class="attempt-pill" id="headerAttemptBadge">Attempts: 0 / 2</span>
+    <span class="progress-pill" id="progressText">Answered: 0 / 100</span>
+    <span class="timer-display" id="timerDisplay">02:00:00</span>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- START SCREEN / LOGIN SCREEN -->
+  <div class="card start-screen" id="startScreen">
+    <h2>Basic Education High School Aung Chan Thar</h2>
+    <h3>Grade 12 Mathematics — Examination (Chapters 1–4, 7–9)</h3>
+    <p style="color: var(--muted); max-width: 680px; margin: 0 auto 16px auto;">
+      This is an independent online-ready practice examination covering <strong>Chapters 1–4 and 7–9</strong> of the Grade 12 Mathematics Textbook. <strong>Use the demo Student ID and Password shown below to start this practice exam.</strong> Maximum <strong>2 attempts</strong> are permitted per student ID.
+    </p>
+
+    <div class="attempt-banner" id="startAttemptBanner">
+      Please enter your Student ID (or Admin ID) and Password to begin.
+    </div>
+
+    <div class="info-grid">
+      <div class="info-item">
+        <strong>Section (A): 1.(1)–1.(50)</strong>
+        <span>50 Questions &times; 1 Mark = 50 Marks</span>
+      </div>
+      <div class="info-item">
+        <strong>Section (B): Q2–Q11</strong>
+        <span>10 Qs &times; 3 Steps (1m) = 30 Marks</span>
+      </div>
+      <div class="info-item">
+        <strong>Section (C): Q12–Q15</strong>
+        <span>4 Qs &times; 5 Steps (1m) = 20 Marks</span>
+      </div>
+      <div class="info-item">
+        <strong>Time Limit &amp; Attempts</strong>
+        <span>120 Minutes | Max 2 Attempts (Students)</span>
+      </div>
+    </div>
+
+    <div class="instructions-box">
+      <h4>Examination Rules &amp; Instructions:</h4>
+      <ul>
+        <li>Syllabus Coverage: <strong>Ch 1</strong> (Complex Numbers), <strong>Ch 2</strong> (Mathematical Induction), <strong>Ch 3</strong> (Analytic Geometry in 3D), <strong>Ch 4</strong> (Vectors), <strong>Ch 7</strong> (Trigonometry), <strong>Ch 8</strong> (Differentiation &amp; Applications), and <strong>Ch 9</strong> (Integration).</li>
+        <li>All 100 items (50 MCQs + 30 Section B steps + 20 Section C steps) are compulsory.</li>
+        <li><strong>Practice Login:</strong> This demo uses a test account. It is not connected to an official NUG or school account.</li>
+        <li><strong>Score-Only Mode for Students:</strong> After submission, ACT ID candidates only see their score summary. Answer reviews and explanations are shown only to ADMIN.</li>
+      </ul>
+    </div>
+
+    <div class="student-inputs">
+      <input type="text" id="studentIdInput" placeholder="Enter Student ID or ADMIN" autocomplete="off">
+      <input type="password" id="studentPasswordInput" placeholder="Enter Password">
+    </div>
+    <div class="instructions-box" style="max-width:720px;margin:0 auto 18px auto;">
+      <h4>Demo Student Login</h4>
+      <p><strong>Student ID:</strong> PRACTICE-001 &nbsp; <strong>Password:</strong> try12345</p>
+      <p style="margin-top:8px"><strong>Proctoring consent:</strong> Camera and microphone are used only in this browser session for a live preview and basic event warnings. No audio/video is recorded or uploaded by this demo.</p>
+      <label style="display:flex;gap:10px;align-items:flex-start;margin-top:12px;cursor:pointer;">
+        <input type="checkbox" id="proctorConsent" style="margin-top:4px;transform:scale(1.2)">
+        <span>I agree to enable camera and microphone checks for this practice session.</span>
+      </label>
+    </div>
+    <div id="loginErrorMsg" class="login-error"></div>
+
+    <div style="margin-top: 20px;">
+      <button class="btn btn-primary" id="startExamBtn" style="font-size: 1.1rem; padding: 14px 32px;" onclick="verifyAndStartExam()">
+        Login &amp; Start Examination
+      </button>
+    </div>
+
+    <!-- ATTEMPT HISTORY ON START SCREEN -->
+    <div class="history-section" id="startHistoryContainer">
+      <h4>
+        <span>Examination Attempt History</span>
+        <span style="font-size: 0.82rem; color: var(--muted); font-weight: normal;">Demo history stored in this browser</span>
+      </h4>
+      <div id="startHistoryBody"></div>
+    </div>
+  </div>
+
+  <!-- RESULT SUMMARY (Shown after submission) -->
+  <div class="card result-card hidden" id="resultScreen">
+    <h2>Basic Education High School Aung Chan Thar — Result Report</h2>
+    <p id="studentDisplay" style="color: var(--muted); font-weight: 600; margin-top: 4px;"></p>
+    <p id="attemptResultInfo" style="color: var(--primary); font-weight: 700; margin-top: 4px;"></p>
+
+    <!-- SCORE SUMMARY BOXES -->
+    <div class="stat-boxes">
+      <div class="stat-box correct">
+        <span class="stat-val" id="correctMarksDisplay">0</span>
+        <span class="stat-lbl">Correct Marks (out of 100)</span>
+      </div>
+      <div class="stat-box incorrect">
+        <span class="stat-val" id="incorrectMarksDisplay">0</span>
+        <span class="stat-lbl">Incorrect / Missed Marks</span>
+      </div>
+      <div class="stat-box percent">
+        <span class="stat-val" id="percentageDisplay">0%</span>
+        <span class="stat-lbl">Percentage Score</span>
+      </div>
+    </div>
+
+    <h3 id="gradeBadge" style="margin-bottom: 8px;"></h3>
+    <p id="timeTakenText" style="color: var(--muted); font-size: 0.95rem;"></p>
+
+    <table class="breakdown-table">
+      <thead>
+        <tr>
+          <th>Section</th>
+          <th>Items</th>
+          <th>Correct Marks</th>
+          <th>Incorrect Marks</th>
+          <th>Max Marks</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Section (A)</strong> Multiple Choice</td>
+          <td>1.(1) – 1.(50)</td>
+          <td id="secACorrect" style="color: var(--success); font-weight: bold;">0</td>
+          <td id="secAIncorrect" style="color: var(--danger);">0</td>
+          <td>50</td>
+        </tr>
+        <tr>
+          <td><strong>Section (B)</strong> Step-by-Step MCQ</td>
+          <td>Q2 – Q11 (3 Steps each)</td>
+          <td id="secBCorrect" style="color: var(--success); font-weight: bold;">0</td>
+          <td id="secBIncorrect" style="color: var(--danger);">0</td>
+          <td>30</td>
+        </tr>
+        <tr>
+          <td><strong>Section (C)</strong> Step-by-Step MCQ</td>
+          <td>Q12 – Q15 (5 Steps each)</td>
+          <td id="secCCorrect" style="color: var(--success); font-weight: bold;">0</td>
+          <td id="secCIncorrect" style="color: var(--danger);">0</td>
+          <td>20</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ATTEMPT HISTORY ON RESULT SCREEN -->
+    <div class="history-section" id="resultHistoryContainer">
+      <h4><span>Attempt History Record</span></h4>
+      <div id="resultHistoryBody"></div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 24px;">
+      <button class="btn btn-primary hidden" id="scrollToReviewBtn" onclick="scrollToReview()">Jump to Full Answer Review</button>
+      <button class="btn btn-outline" onclick="window.print()">Print / Save Result</button>
+      <button class="btn btn-success" id="retakeBtn" onclick="location.reload()">Log Out / Finish</button>
+    </div>
+  </div>
+
+  <!-- EXAM WORKSPACE (Shown during exam; for ACT IDs hidden on submit; for ADMIN shows full review) -->
+  <div id="examWorkspace" class="hidden">
+    <div class="card" id="proctorCard">
+      <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
+        <div><h3 style="color:var(--primary)">Live Exam Monitoring</h3>
+        <p style="font-size:.88rem;color:var(--muted)">Local practice monitoring — warnings are not proof of cheating.</p></div>
+        <span class="attempt-pill" id="proctorStatus" style="background:#dcfce7;color:#166534">Monitoring active</span>
+      </div>
+      <div style="display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:16px;margin-top:14px">
+        <video id="proctorVideo" autoplay muted playsinline style="width:100%;background:#0f172a;border-radius:10px;min-height:150px;object-fit:cover"></video>
+        <div><p id="cameraStatus">Camera: starting…</p>
+          <p id="micStatus" style="margin-top:6px">Microphone: starting…</p>
+          <p id="faceStatus" style="margin-top:6px">Face check: checking browser support…</p>
+          <p id="warningCount" style="margin-top:10px;font-weight:700">Review flags: 0</p>
+          <div id="proctorLog" aria-live="polite" style="max-height:120px;overflow:auto;background:#f8fafc;border:1px solid var(--border);padding:8px;border-radius:8px;margin-top:8px;font-size:.82rem">No warnings.</div>
+        </div>
+      </div>
+      <p style="font-size:.8rem;color:var(--muted);margin-top:10px">Sound-level checks can mistake ordinary background noise for speech. Face detection, when supported by the browser, checks face presence only; it cannot reliably determine intent or prove that someone is cheating. A flag pauses for review rather than automatically rejecting you.</p>
+    </div>
+    <!-- Question Navigator Palette -->
+    <div class="card" id="paletteCard">
+      <div style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;" onclick="togglePalette()">
+        <strong>Question Navigator (Click to jump to any item)</strong>
+        <span id="paletteToggleText" style="color: var(--primary-light); font-size: 0.9rem;">Hide Grid &#9650;</span>
+      </div>
+      <div class="palette-grid" id="paletteGrid"></div>
+    </div>
+
+    <!-- Section Filter Bar -->
+    <div class="nav-bar">
+      <button class="nav-btn active" onclick="filterSection('ALL', this)">All Sections (100 Marks)</button>
+      <button class="nav-btn" onclick="filterSection('A', this)">Section (A): 1.(1)–1.(50) (50m)</button>
+      <button class="nav-btn" onclick="filterSection('B', this)">Section (B): Q2–Q11 (30m)</button>
+      <button class="nav-btn" onclick="filterSection('C', this)">Section (C): Q12–Q15 (20m)</button>
+      <button class="nav-btn" id="findUnansweredBtn" style="margin-left: auto; color: var(--danger); border-color: #fca5a5;" onclick="jumpToFirstUnanswered()">Find Unanswered</button>
+    </div>
+
+    <!-- Questions Container -->
+    <div id="questionsContainer"></div>
+
+    <!-- Submit Footer -->
+    <div class="submit-footer" id="submitFooter">
+      <div id="submitValidationStatus" class="validation-msg">
+        You must answer all 100 items before submitting. Remaining: 100 items.
+      </div>
+      <br>
+      <button class="btn btn-success" id="submitExamBtn" style="font-size: 1.1rem; padding: 14px 36px;" onclick="confirmSubmit()" disabled>
+        Submit Exam &amp; View Score
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const STORAGE_KEY = "BEHS_ACT_G12_MATH_CH1_4_7_9_HISTORY_V1";
+const MAX_ATTEMPTS = 2;
+
+// ADMIN CREDENTIALS (UNLIMITED ATTEMPTS + FULL ANSWER & SOLUTION REVIEW)
+const ADMIN_ID = "ADMIN";
+const ADMIN_SECRET_CODE = "ADMIN@2026";
+
+// Valid Student Database with ID and Password (Max 2 Attempts)
+const validStudents = {
+    "PRACTICE-001": { pass: "try12345", name: "Practice Student" }
+};
+
+let currentStudentId = null;
+let currentStudentName = null;
+let isCurrentUserAdmin = false;
+let totalSeconds = 2 * 60 * 60; // 7200 seconds (2 hours)
+let timerInterval = null;
+let examSubmitted = false;
+let userAnswers = {}; // key: "item_0", "item_1", ... value: option index (0-3)
+let allItems = [];
+
+const optionLetters = ["(A)", "(B)", "(C)", "(D)"];
+const TOTAL_REQUIRED_ITEMS = 100;
+
+const frac = (n, d) => `<span class="frac"><span>${n}</span><span>${d}</span></span>`;
+const vec = (sym) => `<span class="vec">${sym}</span>`;
+
+const secAQuestions = [
+  // Chapter 1: Complex Numbers
+  { id: 1, ch: "Chapter 1: Complex Numbers", q: "Evaluate i<sup>25</sup> + i<sup>27</sup>.", opts: ["2i", "2", "-2i", "0"], ans: 3, exp: "i<sup>25</sup> = i<sup>1</sup> = i and i<sup>27</sup> = i<sup>3</sup> = -i. Thus i + (-i) = 0." },
+  { id: 2, ch: "Chapter 1: Complex Numbers", q: "Find the real part of (2 - 3i)(1 + 2i).", opts: ["-6", "-4", "1", "8"], ans: 3, exp: "(2 - 3i)(1 + 2i) = 2 + 4i - 3i - 6i<sup>2</sup> = 2 + i + 6 = 8 + i. Real part is 8." },
+  { id: 3, ch: "Chapter 1: Complex Numbers", q: "If z = -3 + 4i, what is |z|?", opts: ["1", "5", "7", "-5"], ans: 1, exp: "|z| = √((-3)<sup>2</sup> + 4<sup>2</sup>) = √(9 + 16) = √25 = 5." },
+  { id: 4, ch: "Chapter 1: Complex Numbers", q: "What is the multiplicative inverse of 1 + i?", opts: [`${frac(1,2)} + ${frac(1,2)}i`, `${frac(1,2)} - ${frac(1,2)}i`, `-${frac(1,2)} + ${frac(1,2)}i`, "1 - i"], ans: 1, exp: "1/(1 + i) = (1 - i)/((1 + i)(1 - i)) = (1 - i)/2 = 1/2 - 1/2 i." },
+  { id: 5, ch: "Chapter 1: Complex Numbers", q: `Find the principal argument arg(z) of z = 2 + 2i.`, opts: [frac("3π",4), `-${frac("π",4)}`, frac("π",3), frac("π",4)], ans: 3, exp: "z = 2 + 2i lies in Quadrant I with tan θ = 2/2 = 1, so θ = π/4." },
+  { id: 6, ch: "Chapter 1: Complex Numbers", q: `Express z = 5(cos ${frac("π",6)} + i sin ${frac("π",6)}) in rectangular form x + yi.`, opts: [`${frac(5,2)} + ${frac("5√3",2)}i`, `${frac("5√3",2)} + ${frac(5,2)}i`, `-${frac("5√3",2)} + ${frac(5,2)}i`, "5√3 + 5i"], ans: 1, exp: "5(√3/2 + i·1/2) = 5√3/2 + 5/2 i." },
+  { id: 7, ch: "Chapter 1: Complex Numbers", q: `By De Moivre's theorem, (cos ${frac("π",12)} + i sin ${frac("π",12)})<sup>3</sup> equals`, opts: [`cos ${frac("π",6)} + i sin ${frac("π",6)}`, `cos ${frac("π",2)} + i sin ${frac("π",2)}`, `cos ${frac("π",3)} + i sin ${frac("π",3)}`, `cos ${frac("π",4)} + i sin ${frac("π",4)}`], ans: 3, exp: "Multiply angle by 3: 3 × (π/12) = π/4." },
+  { id: 8, ch: "Chapter 1: Complex Numbers", q: "If <span style='text-decoration:overline'>z</span> is the conjugate of z, then <span style='text-decoration:overline'>z<sub>1</sub> + z<sub>2</sub></span> is always equal to", opts: ["z<sub>1</sub> + z<sub>2</sub>", "<span style='text-decoration:overline'>z<sub>1</sub></span> + <span style='text-decoration:overline'>z<sub>2</sub></span>", "<span style='text-decoration:overline'>z<sub>1</sub></span> · <span style='text-decoration:overline'>z<sub>2</sub></span>", "<span style='text-decoration:overline'>z<sub>1</sub></span> - <span style='text-decoration:overline'>z<sub>2</sub></span>"], ans: 1, exp: "The conjugate of a sum equals the sum of the conjugates." },
+
+  // Chapter 2: Mathematical Induction
+  { id: 9, ch: "Chapter 2: Mathematical Induction", q: "In proving a statement P(n) for all n ≥ 1 by mathematical induction, the basis step checks", opts: ["P(2)", "P(k)", "P(k+1)", "P(1)"], ans: 3, exp: "The basis step verifies the statement for the smallest integer in the domain, n = 1." },
+  { id: 10, ch: "Chapter 2: Mathematical Induction", q: "Let P(n): 2 + 4 + 6 + … + 2n = n(n+1). What is the sum for n = 4?", opts: ["12", "20", "16", "30"], ans: 1, exp: "For n = 4, n(n+1) = 4(5) = 20." },
+  { id: 11, ch: "Chapter 2: Mathematical Induction", q: `For P(n): 1<sup>2</sup> + 2<sup>2</sup> + … + n<sup>2</sup> = ${frac("n(n+1)(2n+1)",6)}, the (k+1)th term added to P(k) is`, opts: ["k<sup>2</sup>", "(k+1)<sup>2</sup>", "(k+2)<sup>2</sup>", "2(k+1)<sup>2</sup>"], ans: 1, exp: "Replacing n with k+1 gives the next term (k+1)<sup>2</sup>." },
+  { id: 12, ch: "Chapter 2: Mathematical Induction", q: "Which inequality holds for all integers n ≥ 4?", opts: ["n! < 2<sup>n</sup>", "2<sup>n</sup> = n<sup>2</sup>", "2<sup>n</sup> ≥ n<sup>2</sup>", "2<sup>n</sup> < n<sup>2</sup>"], ans: 2, exp: "For n = 4, 2<sup>4</sup> = 16 ≥ 4<sup>2</sup> = 16, and 2<sup>n</sup> > n<sup>2</sup> for all n > 4." },
+  { id: 13, ch: "Chapter 2: Mathematical Induction", q: "For any positive integer n, 5<sup>n</sup> - 1 is always divisible by", opts: ["8", "4", "5", "6"], ans: 1, exp: "For n = 1, 5<sup>1</sup> - 1 = 4, which is divisible by 4." },
+  { id: 14, ch: "Chapter 2: Mathematical Induction", q: "If P(k) is assumed true for some k ≥ 1, the inductive step requires proving", opts: ["P(k-1)", "P(2k)", "P(k<sup>2</sup>)", "P(k+1)"], ans: 3, exp: "The inductive step proves the conditional statement P(k) → P(k+1)." },
+  { id: 15, ch: "Chapter 2: Mathematical Induction", q: "Find the sum ∑<sub>i=1</sub><sup>5</sup> (3i - 1).", opts: ["30", "35", "40", "45"], ans: 2, exp: "Terms: 2 + 5 + 8 + 11 + 14 = 40." },
+
+  // Chapter 3: Analytic Geometry in 3D
+  { id: 16, ch: "Chapter 3: Analytic Geometry in 3D", q: "What are the coordinates of the midpoint of segment joining A(2, -4, 6) and B(4, 2, -2)?", opts: ["(1, 3, -4)", "(6, -2, 4)", "(3, -1, 2)", "(3, 1, 2)"], ans: 2, exp: "((2+4)/2, (-4+2)/2, (6-2)/2) = (3, -1, 2)." },
+  { id: 17, ch: "Chapter 3: Analytic Geometry in 3D", q: "Find the distance between points A(1, 2, 2) and B(3, 5, 4).", opts: ["√17", "√29", "3", "√13"], ans: 0, exp: "√((3-1)<sup>2</sup> + (5-2)<sup>2</sup> + (4-2)<sup>2</sup>) = √(4 + 9 + 4) = √17." },
+  { id: 18, ch: "Chapter 3: Analytic Geometry in 3D", q: "The equation of the sphere with center (1, -2, 3) and radius 4 is", opts: ["(x-1)<sup>2</sup>+(y+2)<sup>2</sup>+(z-3)<sup>2</sup>=4", "(x+1)<sup>2</sup>+(y-2)<sup>2</sup>+(z+3)<sup>2</sup>=4", "(x-1)<sup>2</sup>+(y+2)<sup>2</sup>+(z-3)<sup>2</sup>=16", "(x+1)<sup>2</sup>+(y-2)<sup>2</sup>+(z+3)<sup>2</sup>=16"], ans: 2, exp: "(x - h)<sup>2</sup> + (y - k)<sup>2</sup> + (z - l)<sup>2</sup> = r<sup>2</sup> = 4<sup>2</sup> = 16." },
+  { id: 19, ch: "Chapter 3: Analytic Geometry in 3D", q: "Which plane is perpendicular to the z-axis?", opts: ["xy-plane", "yz-plane", "xz-plane", "x=z plane"], ans: 0, exp: "The xy-plane (z = 0) is orthogonal to the z-axis." },
+  { id: 20, ch: "Chapter 3: Analytic Geometry in 3D", q: "Direction numbers of the line through (1, -2, 5) and (4, 1, 3) are", opts: ["⟨ -3, -3, 2 ⟩", "⟨ 3, 3, 2 ⟩", "⟨ 3, 3, -2 ⟩", "⟨ 5, -1, 8 ⟩"], ans: 2, exp: "⟨ 4 - 1, 1 - (-2), 3 - 5 ⟩ = ⟨ 3, 3, -2 ⟩." },
+  { id: 21, ch: "Chapter 3: Analytic Geometry in 3D", q: "If a line has direction numbers ⟨ 2, -3, 6 ⟩, its direction cosines are", opts: [`⟨ ${frac(2,7)}, -${frac(3,7)}, ${frac(6,7)} ⟩`, `⟨ -${frac(2,7)}, ${frac(3,7)}, -${frac(6,7)} ⟩`, `⟨ ${frac(2,3)}, -1, 2 ⟩`, `⟨ ${frac(2,11)}, -${frac(3,11)}, ${frac(6,11)} ⟩`], ans: 0, exp: "Magnitude = √(4 + 9 + 36) = 7, so direction cosines are ⟨ 2/7, -3/7, 6/7 ⟩." },
+  { id: 22, ch: "Chapter 3: Analytic Geometry in 3D", q: "Two lines with direction numbers ⟨ 2, k, -1 ⟩ and ⟨ 3, 2, 4 ⟩ are perpendicular if k equals", opts: ["-1", "2", "1", "-2"], ans: 0, exp: "Dot product = 2(3) + k(2) + (-1)(4) = 0 ⇒ 2k + 2 = 0 ⇒ k = -1." },
+
+  // Chapter 4: Vectors
+  { id: 23, ch: "Chapter 4: Vectors", q: `If ${vec("u")} = 3î - 2ĵ + k̂ and ${vec("v")} = î + 4ĵ - 2k̂, then ${vec("u")} + 2${vec("v")} is`, opts: ["5î + 2ĵ - k̂", "4î + 2ĵ - k̂", "î - 10ĵ + 5k̂", "5î + 6ĵ - 3k̂"], ans: 3, exp: "(3+2)î + (-2+8)ĵ + (1-4)k̂ = 5î + 6ĵ - 3k̂." },
+  { id: 24, ch: "Chapter 4: Vectors", q: `Find the magnitude of ${vec("a")} = -4î + 2ĵ - 4k̂.`, opts: ["4", "36", "6", "10"], ans: 2, exp: "√((-4)<sup>2</sup> + 2<sup>2</sup> + (-4)<sup>2</sup>) = √(16 + 4 + 16) = √36 = 6." },
+  { id: 25, ch: "Chapter 4: Vectors", q: "Compute the dot product (2î + 3ĵ - k̂) · (4î - ĵ + 5k̂).", opts: ["16", "-2", "10", "0"], ans: 3, exp: "2(4) + 3(-1) + (-1)(5) = 8 - 3 - 5 = 0." },
+  { id: 26, ch: "Chapter 4: Vectors", q: `If ${vec("a")} and ${vec("b")} are non-zero vectors with ${vec("a")} · ${vec("b")} = 0, then ${vec("a")} and ${vec("b")} are`, opts: ["parallel", "equal", "orthogonal (perpendicular)", "opposite"], ans: 2, exp: "Zero dot product of non-zero vectors means the angle between them is 90°." },
+  { id: 27, ch: "Chapter 4: Vectors", q: "Find î × k̂.", opts: ["ĵ", "î", "-ĵ", "-k̂"], ans: 2, exp: "By right-hand rule, î × k̂ = -ĵ." },
+  { id: 28, ch: "Chapter 4: Vectors", q: `The scalar projection of ${vec("a")} = ⟨ 3, 4, 0 ⟩ onto ${vec("b")} = ⟨ 1, 0, 0 ⟩ is`, opts: ["0", "3", "5", "4"], ans: 1, exp: `(${vec("a")} · ${vec("b")})/|${vec("b")}| = 3/1 = 3.` },
+  { id: 29, ch: "Chapter 4: Vectors", q: `The area of the parallelogram determined by ${vec("u")} and ${vec("v")} is given by`, opts: [`${vec("u")} · ${vec("v")}`, `${frac(1,2)}|${vec("u")} × ${vec("v")}|`, `|${vec("u")} × ${vec("v")}|`, `|${vec("u")}| + |${vec("v")}|`], ans: 2, exp: `Area of parallelogram = |${vec("u")} × ${vec("v")}| (triangle is half of that).` },
+
+  // Chapter 7: Trigonometry
+  { id: 30, ch: "Chapter 7: Trigonometry", q: `Convert ${frac("5π",6)} radians into degrees.`, opts: ["135°", "120°", "150°", "210°"], ans: 2, exp: "(5π/6) × (180°/π) = 150°." },
+  { id: 31, ch: "Chapter 7: Trigonometry", q: `Find the exact value of sin ${frac("4π",3)}.`, opts: [`-${frac("√3",2)}`, frac(1,2), `-${frac(1,2)}`, frac("√3",2)], ans: 0, exp: "4π/3 is in Quadrant III, so sin(4π/3) = -sin(π/3) = -√3/2." },
+  { id: 32, ch: "Chapter 7: Trigonometry", q: "What is the period of y = tan(2x)?", opts: ["2π", frac("π",2), frac("π",4), "π"], ans: 1, exp: "Period of tan(bx) is π/|b| = π/2." },
+  { id: 33, ch: "Chapter 7: Trigonometry", q: "Simplify cos 40° cos 20° - sin 40° sin 20°.", opts: [frac("√3",2), `-${frac(1,2)}`, frac(1,2), "1"], ans: 2, exp: "cos(40° + 20°) = cos 60° = 1/2." },
+  { id: 34, ch: "Chapter 7: Trigonometry", q: `Find the exact value of sin<sup>-1</sup>(-${frac(1,2)}).`, opts: [`-${frac("π",6)}`, `-${frac("π",3)}`, frac("π",6), frac("5π",6)], ans: 0, exp: "Principal range of arcsin is [-π/2, π/2], so sin<sup>-1</sup>(-1/2) = -π/6." },
+  { id: 35, ch: "Chapter 7: Trigonometry", q: "What is the amplitude of y = -4cos(3x) + 1?", opts: ["3", "1", "-4", "4"], ans: 3, exp: "Amplitude = |A| = |-4| = 4." },
+  { id: 36, ch: "Chapter 7: Trigonometry", q: "Using double-angle identity, 1 - 2sin<sup>2</sup> x is equal to", opts: ["sin 2x", "2cos<sup>2</sup> x - 1", "cos<sup>2</sup> x + sin<sup>2</sup> x", "cos 2x"], ans: 3, exp: "cos 2x = 1 - 2sin<sup>2</sup> x." },
+
+  // Chapter 8: Differentiation & Applications
+  { id: 37, ch: "Chapter 8: Differentiation & Applications", q: "Evaluate log<sub>2</sub> 8 + log<sub>2</sub> 4.", opts: ["5", "6", "12", "4"], ans: 0, exp: "3 + 2 = 5." },
+  { id: 38, ch: "Chapter 8: Differentiation & Applications", q: `Find the derivative ${frac("d","dx")}(e<sup>5x</sup>).`, opts: ["5x e<sup>4x</sup>", "e<sup>5x</sup>", `${frac(1,5)}e<sup>5x</sup>`, "5e<sup>5x</sup>"], ans: 3, exp: "By chain rule, d/dx(e<sup>5x</sup>) = 5e<sup>5x</sup>." },
+  { id: 39, ch: "Chapter 8: Differentiation & Applications", q: "Differentiate y = ln(3x + 2) with respect to x.", opts: [frac(3,"x"), frac(1,"3x+2"), frac(3,"3x+2"), "3ln(3x+2)"], ans: 2, exp: "y' = (1/(3x+2)) · 3 = 3/(3x+2)." },
+  { id: 40, ch: "Chapter 8: Differentiation & Applications", q: "Solve for x: ln(x) = 3.", opts: ["e<sup>3</sup>", "9", "log<sub>3</sub> e", "3e"], ans: 0, exp: "Exponential form of ln(x) = 3 is x = e<sup>3</sup>." },
+  { id: 41, ch: "Chapter 8: Differentiation & Applications", q: "Find the slope of the tangent line to y = x<sup>3</sup> - 2x at x = 2.", opts: ["12", "8", "10", "4"], ans: 2, exp: "y' = 3x<sup>2</sup> - 2; at x = 2, y'(2) = 3(4) - 2 = 10." },
+  { id: 42, ch: "Chapter 8: Differentiation & Applications", q: "If f''(c) > 0 and f'(c) = 0, then f has a", opts: ["point of inflection at c", "local maximum at c", "global maximum at c", "local minimum at c"], ans: 3, exp: "By the Second Derivative Test, f''(c) > 0 means concave up, hence a local minimum." },
+  { id: 43, ch: "Chapter 8: Differentiation & Applications", q: "Find the second derivative of y = e<sup>-2x</sup>.", opts: ["-4e<sup>-2x</sup>", "-2e<sup>-2x</sup>", "2e<sup>-2x</sup>", "4e<sup>-2x</sup>"], ans: 3, exp: "y' = -2e<sup>-2x</sup>, so y'' = (-2)(-2)e<sup>-2x</sup> = 4e<sup>-2x</sup>." },
+
+  // Chapter 9: Integration
+  { id: 44, ch: "Chapter 9: Integration", q: "Evaluate ∫ 6x<sup>2</sup> dx.", opts: [`${frac("x<sup>3</sup>",2)} + C`, "2x<sup>3</sup> + C", "6x<sup>3</sup> + C", "12x + C"], ans: 1, exp: "6 · (x<sup>3</sup>/3) + C = 2x<sup>3</sup> + C." },
+  { id: 45, ch: "Chapter 9: Integration", q: "Find ∫ e<sup>4x</sup> dx.", opts: ["e<sup>4x</sup> + C", "4e<sup>4x</sup> + C", `${frac(1,4)}e<sup>x</sup> + C`, `${frac(1,4)}e<sup>4x</sup> + C`], ans: 3, exp: "∫ e<sup>kx</sup> dx = (1/k)e<sup>kx</sup> + C = 1/4 e<sup>4x</sup> + C." },
+  { id: 46, ch: "Chapter 9: Integration", q: `Evaluate ∫ ${frac(5,"x")} dx for x > 0.`, opts: ["5x + C", `${frac(5,2)}x<sup>2</sup> + C`, "5ln x + C", "ln(5x) + C"], ans: 2, exp: "5 ∫ (1/x) dx = 5ln x + C." },
+  { id: 47, ch: "Chapter 9: Integration", q: "Evaluate ∫ cos(3x) dx.", opts: ["3sin(3x) + C", "sin(3x) + C", `-${frac(1,3)}sin(3x) + C`, `${frac(1,3)}sin(3x) + C`], ans: 3, exp: "Antiderivative of cos(3x) is (1/3)sin(3x) + C." },
+  { id: 48, ch: "Chapter 9: Integration", q: "Calculate ∫<sub>1</sub><sup>2</sup> 4x dx.", opts: ["12", "8", "6", "4"], ans: 2, exp: "[2x<sup>2</sup>]<sub>1</sub><sup>2</sup> = 2(4) - 2(1) = 8 - 2 = 6." },
+  { id: 49, ch: "Chapter 9: Integration", q: "Using substitution u = x<sup>2</sup> + 1, ∫ 2x(x<sup>2</sup> + 1)<sup>3</sup> dx equals", opts: [`${frac(1,4)}(x<sup>2</sup>+1)<sup>4</sup> + C`, `${frac(1,3)}(x<sup>2</sup>+1)<sup>3</sup> + C`, `${frac(1,2)}(x<sup>2</sup>+1)<sup>4</sup> + C`, "(x<sup>2</sup>+1)<sup>4</sup> + C"], ans: 0, exp: "∫ u<sup>3</sup> du = u<sup>4</sup>/4 + C = 1/4(x<sup>2</sup>+1)<sup>4</sup> + C." },
+  { id: 50, ch: "Chapter 9: Integration", q: "In integration by parts ∫ u dv = uv - ∫ v du, for ∫ x e<sup>x</sup> dx, a standard choice is", opts: ["u = 1, dv = x e<sup>x</sup> dx", "u = x<sup>2</sup>, dv = e<sup>x</sup> dx", "u = e<sup>x</sup>, dv = x dx", "u = x, dv = e<sup>x</sup> dx"], ans: 3, exp: "Choosing u = x simplifies du = dx, and dv = e<sup>x</sup> dx easily integrates to v = e<sup>x</sup>." }
+];
+
+const secBQuestions = [
+  {
+    qNum: 2, title: "(Ch 1) Find the modulus and polar form of z = 1 - √3i.",
+    steps: [
+      { prompt: "Step 1 (1 Mark): The modulus r = |z| is", opts: ["2", "√3", "4", "1"], ans: 0, exp: "r = √(1<sup>2</sup> + (-√3)<sup>2</sup>) = √4 = 2." },
+      { prompt: "Step 2 (1 Mark): The principal argument θ is", opts: [frac("2π",3), `-${frac("π",6)}`, `-${frac("π",3)}`, frac("π",3)], ans: 2, exp: "Quadrant IV with tan θ = -√3/1 ⇒ θ = -π/3." },
+      { prompt: "Step 3 (1 Mark): Thus, the polar form of z is", opts: [`2(cos(-${frac("π",3)}) + i sin(-${frac("π",3)}))`, `2(cos${frac("π",3)} + i sin${frac("π",3)})`, `4(cos(-${frac("π",3)}) + i sin(-${frac("π",3)}))`, `2(cos${frac("5π",3)} - i sin${frac("5π",3)})`], ans: 0, exp: "r(cos θ + i sin θ) = 2(cos(-π/3) + i sin(-π/3))." }
+    ]
+  },
+  {
+    qNum: 3, title: `(Ch 1) Simplify ${frac("2 + i","1 - 2i")} into the standard form a + bi.`,
+    steps: [
+      { prompt: "Step 1 (1 Mark): Multiplying numerator and denominator by the conjugate of 1 - 2i, the denominator becomes", opts: ["-3", "5", "3 - 4i", "1"], ans: 1, exp: "(1 - 2i)(1 + 2i) = 1<sup>2</sup> + 2<sup>2</sup> = 5." },
+      { prompt: "Step 2 (1 Mark): The expanded numerator (2 + i)(1 + 2i) equals", opts: ["4 + 5i", "5i", "2 + 5i", "-2 + 5i"], ans: 1, exp: "2 + 4i + i + 2i<sup>2</sup> = 2 + 5i - 2 = 5i." },
+      { prompt: `Step 3 (1 Mark): Therefore, ${frac("2 + i","1 - 2i")} in a + bi form is`, opts: ["0 + i", `${frac(2,5)} + ${frac(1,5)}i`, "0 - i", "1 + 0i"], ans: 0, exp: "5i / 5 = i = 0 + i." }
+    ]
+  },
+  {
+    qNum: 4, title: "(Ch 2) Prove by mathematical induction that 1 + 3 + 5 + … + (2n - 1) = n<sup>2</sup> for all n ≥ 1.",
+    steps: [
+      { prompt: "Step 1 (1 Mark): For n = 1, L.H.S = 1 and R.H.S = 1<sup>2</sup> = 1, so", opts: ["P(1) is false", "P(1) is true", "induction fails", "P(2) is true"], ans: 1, exp: "Since L.H.S = R.H.S = 1, P(1) holds." },
+      { prompt: "Step 2 (1 Mark): Assume P(k) is true for some integer k ≥ 1: 1 + 3 + … + (2k - 1) =", opts: ["2k<sup>2</sup>", "(k+1)<sup>2</sup>", "k<sup>2</sup>", "k(k+1)"], ans: 2, exp: "Inductive hypothesis replaces n with k: sum = k<sup>2</sup>." },
+      { prompt: "Step 3 (1 Mark): Adding the (k+1)th odd term (2k + 1) gives L.H.S = k<sup>2</sup> + 2k + 1, which simplifies to", opts: ["k(k+2)", "(k+1)<sup>2</sup>", "2k + 1", "k<sup>2</sup> + 1"], ans: 1, exp: "k<sup>2</sup> + 2k + 1 factors cleanly into (k + 1)<sup>2</sup>." }
+    ]
+  },
+  {
+    qNum: 5, title: "(Ch 3) Find the distance and midpoint between A(-1, 3, 2) and B(3, -1, 6).",
+    steps: [
+      { prompt: "Step 1 (1 Mark): The difference vector ⟨ x<sub>2</sub> - x<sub>1</sub>, y<sub>2</sub> - y<sub>1</sub>, z<sub>2</sub> - z<sub>1</sub> ⟩ is", opts: ["⟨ -4, 4, -4 ⟩", "⟨ 4, 4, 4 ⟩", "⟨ 4, -4, 4 ⟩", "⟨ 2, 2, 8 ⟩"], ans: 2, exp: "⟨ 3 - (-1), -1 - 3, 6 - 2 ⟩ = ⟨ 4, -4, 4 ⟩." },
+      { prompt: "Step 2 (1 Mark): The distance AB is", opts: ["12", "4", "2√3", "4√3"], ans: 3, exp: "√(4<sup>2</sup> + (-4)<sup>2</sup> + 4<sup>2</sup>) = √48 = 4√3." },
+      { prompt: "Step 3 (1 Mark): The midpoint of AB is", opts: ["(2, -2, 2)", "(1, 1, 4)", "(2, 1, 4)", "(1, -1, 4)"], ans: 1, exp: "((-1+3)/2, (3-1)/2, (2+6)/2) = (1, 1, 4)." }
+    ]
+  },
+  {
+    qNum: 6, title: `(Ch 4) Given ${vec("a")} = ⟨ 2, 1, -1 ⟩ and ${vec("b")} = ⟨ 1, 3, -2 ⟩, find ${vec("a")} · ${vec("b")} and ${vec("a")} × ${vec("b")}.`,
+    steps: [
+      { prompt: `Step 1 (1 Mark): The dot product ${vec("a")} · ${vec("b")} is`, opts: ["7", "3", "-1", "5"], ans: 0, exp: "2(1) + 1(3) + (-1)(-2) = 2 + 3 + 2 = 7." },
+      { prompt: `Step 2 (1 Mark): The cross product ${vec("a")} × ${vec("b")} is`, opts: ["⟨ 1, 3, 5 ⟩", "⟨ 5, -3, 1 ⟩", "⟨ -1, 3, 5 ⟩", "⟨ 1, -3, 5 ⟩"], ans: 0, exp: "⟨ 1(-2)-(-1)(3), -1(1)-2(-2), 2(3)-1(1) ⟩ = ⟨ 1, 3, 5 ⟩." },
+      { prompt: `Step 3 (1 Mark): The magnitude |${vec("a")} × ${vec("b")}| is`, opts: ["5√7", "35", "√35", "√15"], ans: 2, exp: "√(1<sup>2</sup> + 3<sup>2</sup> + 5<sup>2</sup>) = √(1 + 9 + 25) = √35." }
+    ]
+  },
+  {
+    qNum: 7, title: `(Ch 4) Find a unit vector in the direction of ${vec("v")} = 6î - 2ĵ + 3k̂.`,
+    steps: [
+      { prompt: `Step 1 (1 Mark): The magnitude |${vec("v")}| equals`, opts: ["49", "11", "7", "14"], ans: 2, exp: "√(6<sup>2</sup> + (-2)<sup>2</sup> + 3<sup>2</sup>) = √(36 + 4 + 9) = √49 = 7." },
+      { prompt: `Step 2 (1 Mark): Dividing ${vec("v")} by |${vec("v")}| gives the unit vector û =`, opts: [`${frac(6,7)}î - ${frac(2,7)}ĵ + ${frac(3,7)}k̂`, `${frac(6,49)}î - ${frac(2,49)}ĵ + ${frac(3,49)}k̂`, "6î - 2ĵ + 3k̂", `${frac(1,7)}î - ${frac(1,7)}ĵ + ${frac(1,7)}k̂`], ans: 0, exp: `û = ${vec("v")}/7 = 6/7 î - 2/7 ĵ + 3/7 k̂.` },
+      { prompt: "Step 3 (1 Mark): The vector of length 14 in the opposite direction of û is", opts: ["-6î + 2ĵ - 3k̂", "-14î + 14ĵ - 14k̂", "-12î + 4ĵ - 6k̂", "12î - 4ĵ + 6k̂"], ans: 2, exp: "-14 û = -2(6î - 2ĵ + 3k̂) = -12î + 4ĵ - 6k̂." }
+    ]
+  },
+  {
+    qNum: 8, title: "(Ch 7) Evaluate cos 75° using angle addition.",
+    steps: [
+      { prompt: "Step 1 (1 Mark): Write 75° as a sum of standard angles:", opts: ["45° + 30°", "90° - 30°", "30° + 60°", "60° + 30°"], ans: 0, exp: "45° + 30° = 75°." },
+      { prompt: "Step 2 (1 Mark): Expanding cos(45° + 30°) gives", opts: ["sin 45° cos 30° - cos 45° sin 30°", "cos 45° cos 30° - sin 45° sin 30°", "cos 45° cos 30° + sin 45° sin 30°", "cos 45° + cos 30°"], ans: 1, exp: "cos(A + B) = cos A cos B - sin A sin B." },
+      { prompt: "Step 3 (1 Mark): Substituting exact values gives cos 75° =", opts: [frac("√6 - √2",4), frac("√2 - √6",4), frac("√6 - √2",2), frac("√6 + √2",4)], ans: 0, exp: "(√2/2)(√3/2) - (√2/2)(1/2) = (√6 - √2)/4." }
+    ]
+  },
+  {
+    qNum: 9, title: "(Ch 8) Find the derivative of y = x<sup>2</sup> e<sup>3x</sup> with respect to x.",
+    steps: [
+      { prompt: `Step 1 (1 Mark): Applying the product rule, ${frac("dy","dx")} starts as`, opts: [`2x e<sup>3x</sup> + x<sup>2</sup> ${frac("d","dx")}(e<sup>3x</sup>)`, `2x e<sup>3x</sup> - x<sup>2</sup> ${frac("d","dx")}(e<sup>3x</sup>)`, "2x · 3e<sup>3x</sup>", `x<sup>2</sup> ${frac("d","dx")}(e<sup>3x</sup>)`], ans: 0, exp: "(uv)' = u'v + uv'." },
+      { prompt: `Step 2 (1 Mark): Since ${frac("d","dx")}(e<sup>3x</sup>) = 3e<sup>3x</sup>, ${frac("dy","dx")} becomes`, opts: ["3x<sup>2</sup> e<sup>3x</sup>", "2x e<sup>3x</sup> + 3x<sup>2</sup> e<sup>3x</sup>", "6x e<sup>3x</sup>", "2x e<sup>3x</sup> + x<sup>2</sup> e<sup>3x</sup>"], ans: 1, exp: "2x e<sup>3x</sup> + x<sup>2</sup>(3e<sup>3x</sup>) = 2x e<sup>3x</sup> + 3x<sup>2</sup> e<sup>3x</sup>." },
+      { prompt: "Step 3 (1 Mark): Factoring out x e<sup>3x</sup> gives", opts: ["3x e<sup>3x</sup>(x + 2)", "x<sup>2</sup> e<sup>3x</sup>(2 + 3x)", "x e<sup>3x</sup>(2 + 3x)", "x e<sup>3x</sup>(2x + 3)"], ans: 2, exp: "x e<sup>3x</sup>(2 + 3x)." }
+    ]
+  },
+  {
+    qNum: 10, title: "(Ch 9) Evaluate the definite integral ∫<sub>0</sub><sup>1</sup> (3x<sup>2</sup> + 2x) dx.",
+    steps: [
+      { prompt: "Step 1 (1 Mark): An antiderivative F(x) of 3x<sup>2</sup> + 2x is", opts: ["x<sup>3</sup> + 2x<sup>2</sup>", "x<sup>3</sup> + x<sup>2</sup>", "6x + 2", "3x<sup>3</sup> + x<sup>2</sup>"], ans: 1, exp: "∫(3x<sup>2</sup> + 2x)dx = x<sup>3</sup> + x<sup>2</sup>." },
+      { prompt: "Step 2 (1 Mark): Evaluating at the upper limit x = 1 gives F(1) =", opts: ["4", "2", "1", "0"], ans: 1, exp: "F(1) = 1<sup>3</sup> + 1<sup>2</sup> = 2." },
+      { prompt: "Step 3 (1 Mark): Subtracting F(0) = 0, the value of the definite integral is", opts: ["0", "3", "1", "2"], ans: 3, exp: "F(1) - F(0) = 2 - 0 = 2." }
+    ]
+  },
+  {
+    qNum: 11, title: `(Ch 9) Evaluate ∫ ${frac("2x","x<sup>2</sup> + 5")} dx.`,
+    steps: [
+      { prompt: "Step 1 (1 Mark): Let u = x<sup>2</sup> + 5; then du equals", opts: ["x dx", "dx", "2x dx", "2x<sup>2</sup> dx"], ans: 2, exp: "du/dx = 2x ⇒ du = 2x dx." },
+      { prompt: "Step 2 (1 Mark): In terms of u, the integral becomes", opts: [`∫ ${frac(1,"u")} du`, "∫ u du", "2∫ u du", `∫ ${frac(2,"u")} du`], ans: 0, exp: "2x dx = du, so ∫ (1/u) du." },
+      { prompt: "Step 3 (1 Mark): Integrating and back-substituting u = x<sup>2</sup> + 5 yields", opts: ["2ln(x<sup>2</sup> + 5) + C", `${frac(1,2)}ln(x<sup>2</sup> + 5) + C`, "ln(x<sup>2</sup> + 5) + C", "ln|2x| + C"], ans: 2, exp: "ln|u| + C = ln(x<sup>2</sup> + 5) + C since x<sup>2</sup> + 5 > 0." }
+    ]
+  }
+];
+
+const secCQuestions = [
+  {
+    qNum: 12, title: "(Ch 1) Find the cube roots of z = 8i in polar form and list their arguments.",
+    steps: [
+      { prompt: "Step 1 (1 Mark): The modulus r of z = 8i is", opts: ["8", "2", "64", "4"], ans: 0, exp: "|8i| = √(0<sup>2</sup> + 8<sup>2</sup>) = 8." },
+      { prompt: "Step 2 (1 Mark): The principal argument θ of z = 8i is", opts: [`-${frac("π",2)}`, frac("π",2), "0", "π"], ans: 1, exp: "8i lies on the positive imaginary axis, so θ = π/2." },
+      { prompt: "Step 3 (1 Mark): The modulus of each cube root r<sup>1/3</sup> is", opts: ["2", "8", "√2", "4"], ans: 0, exp: "8<sup>1/3</sup> = 2." },
+      { prompt: "Step 4 (1 Mark): For k = 0, 1, 2, the kth cube root formula is w<sub>k</sub> = 2(cos α<sub>k</sub> + i sin α<sub>k</sub>) where α<sub>k</sub> =", opts: [frac("π/2 + 2kπ",3), frac("π/2 + kπ",3), frac("3π/2 + 2kπ",3), frac("π + 2kπ",3)], ans: 0, exp: "α<sub>k</sub> = (θ + 2kπ)/n = (π/2 + 2kπ)/3." },
+      { prompt: "Step 5 (1 Mark): The three angles α<sub>0</sub>, α<sub>1</sub>, α<sub>2</sub> are", opts: [`${frac("π",6)}, ${frac("π",2)}, ${frac("5π",6)}`, `${frac("π",3)}, π, ${frac("5π",3)}`, `${frac("π",6)}, ${frac("5π",6)}, ${frac("3π",2)}`, `${frac("π",6)}, ${frac("2π",3)}, ${frac("7π",6)}`], ans: 2, exp: "k=0: π/6; k=1: (π/2+2π)/3 = 5π/6; k=2: (π/2+4π)/3 = 3π/2." }
+    ]
+  },
+  {
+    qNum: 13, title: `(Ch 4) Given ${vec("a")} = ⟨ 1, 2, 2 ⟩ and ${vec("b")} = ⟨ 2, -1, 2 ⟩, find the angle θ between them.`,
+    steps: [
+      { prompt: `Step 1 (1 Mark): The dot product ${vec("a")} · ${vec("b")} equals`, opts: ["4", "1", "8", "5"], ans: 0, exp: "1(2) + 2(-1) + 2(2) = 2 - 2 + 4 = 4." },
+      { prompt: `Step 2 (1 Mark): The magnitude |${vec("a")}| is`, opts: ["3", "9", "5", "√5"], ans: 0, exp: "√(1 + 4 + 4) = √9 = 3." },
+      { prompt: `Step 3 (1 Mark): The magnitude |${vec("b")}| is`, opts: ["5", "3", "9", "√3"], ans: 1, exp: "√(4 + 1 + 4) = √9 = 3." },
+      { prompt: `Step 4 (1 Mark): Therefore, cos θ = ${frac(`${vec("a")} · ${vec("b")}`,`|${vec("a")}||${vec("b")}|`)} equals`, opts: [frac(1,2), frac(4,9), frac(4,3), frac(2,3)], ans: 1, exp: "4 / (3 × 3) = 4/9." },
+      { prompt: "Step 5 (1 Mark): Thus, the angle θ is", opts: [`sec<sup>-1</sup>(${frac(4,9)})`, `tan<sup>-1</sup>(${frac(4,9)})`, `sin<sup>-1</sup>(${frac(4,9)})`, `cos<sup>-1</sup>(${frac(4,9)})`], ans: 3, exp: "θ = cos<sup>-1</sup>(4/9)." }
+    ]
+  },
+  {
+    qNum: 14, title: "(Ch 8) Analyze the function f(x) = x<sup>3</sup> - 3x<sup>2</sup> on ℝ.",
+    steps: [
+      { prompt: "Step 1 (1 Mark): The first derivative f'(x) is", opts: ["x<sup>2</sup> - 6x", "3x<sup>2</sup> + 6x", "3x<sup>2</sup> - 3x", "3x<sup>2</sup> - 6x"], ans: 3, exp: "d/dx(x<sup>3</sup> - 3x<sup>2</sup>) = 3x<sup>2</sup> - 6x." },
+      { prompt: "Step 2 (1 Mark): Setting f'(x) = 0, the critical numbers are", opts: ["x = 0 and x = -2", "x = 0 and x = 2", "x = 1 and x = 2", "x = 0 and x = 3"], ans: 1, exp: "3x(x - 2) = 0 ⇒ x = 0, 2." },
+      { prompt: "Step 3 (1 Mark): The second derivative f''(x) is", opts: ["6x", "3x - 6", "6 - 6x", "6x - 6"], ans: 3, exp: "d/dx(3x<sup>2</sup> - 6x) = 6x - 6." },
+      { prompt: "Step 4 (1 Mark): Evaluating f''(0) = -6 < 0 and f''(2) = 6 > 0, f has", opts: ["local min at 0, local max at 2", "no local extrema", "inflection at both 0 and 2", "local max at 0, local min at 2"], ans: 3, exp: "f''(0) < 0 gives local max at 0; f''(2) > 0 gives local min at 2." },
+      { prompt: "Step 5 (1 Mark): Setting f''(x) = 0, the inflection point (c, f(c)) is", opts: ["(0, 0)", "(1, -2)", "(2, -4)", "(1, 2)"], ans: 1, exp: "6x - 6 = 0 ⇒ x = 1; f(1) = 1 - 3 = -2 ⇒ (1, -2)." }
+    ]
+  },
+  {
+    qNum: 15, title: "(Ch 9) Evaluate the definite integral ∫<sub>0</sub><sup>π/2</sup> sin x dx and related integration steps.",
+    steps: [
+      { prompt: "Step 1 (1 Mark): An antiderivative of sin x is", opts: ["sin x", "cos x", "-sin x", "-cos x"], ans: 3, exp: "d/dx(-cos x) = sin x." },
+      { prompt: `Step 2 (1 Mark): At the upper limit x = ${frac("π",2)}, -cos(${frac("π",2)}) equals`, opts: ["-1", "0", frac(1,2), "1"], ans: 1, exp: "-cos(π/2) = -0 = 0." },
+      { prompt: "Step 3 (1 Mark): At the lower limit x = 0, -cos(0) equals", opts: ["1", "-1", "0", "2"], ans: 1, exp: "-cos(0) = -1." },
+      { prompt: "Step 4 (1 Mark): Therefore, ∫<sub>0</sub><sup>π/2</sup> sin x dx = 0 - (-1) =", opts: ["-1", "0", "2", "1"], ans: 3, exp: "0 - (-1) = 1." },
+      { prompt: "Step 5 (1 Mark): Similarly, ∫<sub>0</sub><sup>π</sup> sin x dx equals", opts: ["1", "π", "0", "2"], ans: 3, exp: "[-cos x]<sub>0</sub><sup>π</sup> = -cos(π) - (-cos(0)) = 1 + 1 = 2." }
+    ]
+  }
+];
+
+function getStudentHistory(studentId) {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY + "_" + studentId);
+    return raw ? JSON.parse(raw) : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveStudentAttemptRecord(studentId, record) {
+  try {
+    const history = getStudentHistory(studentId);
+    history.push(record);
+    localStorage.setItem(STORAGE_KEY + "_" + studentId, JSON.stringify(history));
+  } catch (e) {
+    console.warn("Could not save history to localStorage:", e);
+  }
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function renderHistoryTables(studentId = null) {
+  let tableHtml = "";
+  if (!studentId) {
+    tableHtml = `<p style="color: var(--muted); font-size: 0.9rem; padding: 10px 0;">Enter your Student ID (or ADMIN) and Password above to view attempt history.</p>`;
+  } else {
+    const isAdminUser = Boolean(validStudents[studentId]?.isAdmin);
+    const history = getStudentHistory(studentId);
+    const count = history.length;
+
+    const banner = document.getElementById("startAttemptBanner");
+    const startBtn = document.getElementById("startExamBtn");
+
+    banner.classList.remove("locked", "admin-mode");
+
+    if (isAdminUser) {
+      banner.textContent = `Admin Mode (${studentId}) — Unlimited Attempts Allowed (Completed: ${count} attempts). Full answer review enabled on submit.`;
+      banner.classList.add("admin-mode");
+      startBtn.disabled = false;
+      startBtn.textContent = `Start Exam as Admin (Attempt #${count + 1} - Unlimited)`;
+    } else if (count >= MAX_ATTEMPTS) {
+      banner.textContent = `Maximum Limit Reached for ID ${studentId} (${count} / ${MAX_ATTEMPTS} Attempts Used). No further attempts allowed.`;
+      banner.classList.add("locked");
+      startBtn.disabled = true;
+      startBtn.textContent = "Exam Locked (2/2 Attempts Completed)";
+    } else {
+      const remaining = Math.max(0, MAX_ATTEMPTS - count);
+      banner.textContent = `Student: ${validStudents[studentId].name} (${studentId}) — Attempt ${count + 1} of ${MAX_ATTEMPTS} Available (${remaining} Remaining)`;
+      startBtn.disabled = false;
+      startBtn.textContent = count === 0 ? "Start Examination Now (Attempt 1 of 2)" : "Start Final Attempt (Attempt 2 of 2)";
+    }
+
+    if (history.length === 0) {
+      tableHtml = `<p style="color: var(--muted); font-size: 0.9rem; padding: 10px 0;">No prior attempts recorded for ID ${studentId}.</p>`;
+    } else {
+      tableHtml = `
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>Attempt #</th>
+              <th>ID &amp; Name</th>
+              <th>Date &amp; Time</th>
+              <th>Correct / Incorrect</th>
+              <th>Percentage</th>
+              <th>Time Taken</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${history.map((item, idx) => `
+              <tr>
+                <td><strong>Attempt ${idx + 1}</strong></td>
+                <td>${escapeHtml(item.studentId)} - ${escapeHtml(item.name)}</td>
+                <td>${escapeHtml(item.timestamp)}</td>
+                <td><span style="color:var(--success);font-weight:bold;">${item.total}</span> / <span style="color:var(--danger);">${100 - item.total}</span></td>
+                <td><strong>${item.total}%</strong></td>
+                <td>${escapeHtml(item.timeTaken)}</td>
+                <td><span class="${item.total >= 50 ? 'badge-pass' : 'badge-fail'}">${item.total >= 50 ? 'PASS' : 'FAIL'}</span></td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+  }
+
+  const startHistBody = document.getElementById("startHistoryBody");
+  const resHistBody = document.getElementById("resultHistoryBody");
+  if (startHistBody) startHistBody.innerHTML = tableHtml;
+  if (resHistBody) resHistBody.innerHTML = tableHtml;
+}
+
+async function verifyAndStartExam() {
+  const idInput = document.getElementById("studentIdInput").value.trim().toUpperCase();
+  const passInput = document.getElementById("studentPasswordInput").value.trim();
+  const errorMsg = document.getElementById("loginErrorMsg");
+  errorMsg.textContent = "";
+  if (!idInput || !passInput) {
+    errorMsg.textContent = "ကျေးဇူးပြု၍ Student ID နှင့် Password နှစ်ခုစလုံးကို ထည့်သွင်းပါ။";
+    return;
+  }
+  if (!validStudents[idInput] || validStudents[idInput].pass !== passInput) {
+    errorMsg.textContent = "Student ID သို့မဟုတ် Password မှားယွင်းနေပါသည်။ Demo account ကို အသုံးပြုနိုင်သည်။";
+    return;
+  }
+  if (!document.getElementById("proctorConsent").checked) {
+    errorMsg.textContent = "စာမေးပွဲစတင်ရန် Camera/Microphone စောင့်ကြည့်မှုအတွက် ခွင့်ပြုချက်ကို အမှန်ခြစ်ပေးပါ။";
+    return;
+  }
+  isCurrentUserAdmin = Boolean(validStudents[idInput].isAdmin);
+  const history = getStudentHistory(idInput);
+  if (!isCurrentUserAdmin && history.length >= MAX_ATTEMPTS) {
+    errorMsg.textContent = `ဤ ID (${idInput}) ဖြင့် အကြိမ်ရေ အများဆုံး (၂) ကြိမ် ဖြေဆိုပြီးသွားပါပြီ။`;
+    return;
+  }
+  currentStudentId = idInput;
+  currentStudentName = validStudents[idInput].name;
+  // Start the practice exam even if camera/microphone permission is unavailable.
+  // Full camera/microphone checks require hosting this page on HTTPS.
+  await startLocalProctoring();
+  if (isCurrentUserAdmin) {
+    document.getElementById("headerAttemptBadge").textContent = `ID: ${currentStudentId} | Unlimited Attempts`;
+  } else {
+    document.getElementById("headerAttemptBadge").textContent = `ID: ${currentStudentId} | Attempt: ${history.length + 1} of ${MAX_ATTEMPTS}`;
+  }
+  document.getElementById("startScreen").classList.add("hidden");
+  document.getElementById("examWorkspace").classList.remove("hidden");
+  renderExam();
+  startTimer();
+  try { if (document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen(); } catch (_) {}
+}
+function renderExam() {
+  const container = document.getElementById("questionsContainer");
+  const paletteGrid = document.getElementById("paletteGrid");
+  container.innerHTML = "";
+  paletteGrid.innerHTML = "";
+  allItems = [];
+  let itemIdx = 0;
+
+  // SECTION A
+  const secABanner = document.createElement("div");
+  secABanner.className = "section-banner sec-group-A";
+  secABanner.innerHTML = `<h2>SECTION (A) — Multiple Choice (50 Marks)</h2><p>Answer ALL 50 questions (1 Mark each). Choose the single best option (A, B, C, or D).</p>`;
+  container.appendChild(secABanner);
+
+  let currentCh = "";
+  secAQuestions.forEach((item) => {
+    if (item.ch !== currentCh) {
+      currentCh = item.ch;
+      const chap = document.createElement("div");
+      chap.className = "chapter-title sec-group-A";
+      chap.textContent = currentCh;
+      container.appendChild(chap);
+    }
+
+    const key = `item_${itemIdx}`;
+    const cardId = `card_${itemIdx}`;
+    const palId = `pal_${itemIdx}`;
+    allItems.push({ key, sec: "A", label: `1.(${item.id})`, ans: item.ans, exp: item.exp, cardId, palId });
+
+    const pBtn = document.createElement("button");
+    pBtn.className = "palette-item";
+    pBtn.id = palId;
+    pBtn.textContent = `1.(${item.id})`;
+    pBtn.onclick = () => {
+      filterSection("ALL", document.querySelector(".nav-btn"));
+      document.getElementById(cardId).scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+    paletteGrid.appendChild(pBtn);
+
+    const card = document.createElement("div");
+    card.className = "q-card sec-group-A";
+    card.id = cardId;
+    card.innerHTML = `
+      <div class="q-header">
+        <span class="q-num">1.(${item.id})</span>
+        <span class="q-marks">1 Mark</span>
+      </div>
+      <div class="q-text">${item.q}</div>
+      <div class="options-list two-col">
+        ${item.opts.map((opt, oIdx) => `
+          <label class="option-label" id="lbl-${key}-${oIdx}">
+            <input type="radio" name="${key}" value="${oIdx}" onchange="selectOption('${key}', ${oIdx}, ${itemIdx})">
+            <span><strong>${optionLetters[oIdx]}</strong> ${opt}</span>
+          </label>
+        `).join("")}
+      </div>
+      <div class="explanation-box" id="exp-${key}"></div>
+    `;
+    container.appendChild(card);
+    itemIdx++;
+  });
+
+  // SECTION B
+  const secBBanner = document.createElement("div");
+  secBBanner.className = "section-banner sec-group-B";
+  secBBanner.innerHTML = `<h2>SECTION (B) — Step-by-Step Multiple Choice (30 Marks)</h2><p>Questions 2 to 11: Each question has 3 steps (1 Mark per step). Choose the best option for each step.</p>`;
+  container.appendChild(secBBanner);
+
+  secBQuestions.forEach((qObj) => {
+    const card = document.createElement("div");
+    card.className = "q-card sec-group-B";
+    card.id = `qblock_${qObj.qNum}`;
+
+    let stepsHtml = "";
+    qObj.steps.forEach((st, sIdx) => {
+      const key = `item_${itemIdx}`;
+      const stepId = `step_${itemIdx}`;
+      const palId = `pal_${itemIdx}`;
+      const currentIdx = itemIdx;
+      allItems.push({ key, sec: "B", label: `${qObj.qNum}.${sIdx + 1}`, ans: st.ans, exp: st.exp, cardId: stepId, palId });
+
+      const pBtn = document.createElement("button");
+      pBtn.className = "palette-item";
+      pBtn.id = palId;
+      pBtn.textContent = `${qObj.qNum}.${sIdx + 1}`;
+      pBtn.onclick = () => {
+        filterSection("ALL", document.querySelector(".nav-btn"));
+        document.getElementById(stepId).scrollIntoView({ behavior: "smooth", block: "center" });
+      };
+      paletteGrid.appendChild(pBtn);
+
+      stepsHtml += `
+        <div class="step-block" id="${stepId}">
+          <div class="step-title">${st.prompt}</div>
+          <div class="options-list two-col">
+            ${st.opts.map((opt, oIdx) => `
+              <label class="option-label" id="lbl-${key}-${oIdx}">
+                <input type="radio" name="${key}" value="${oIdx}" onchange="selectOption('${key}', ${oIdx}, ${currentIdx})">
+                <span><strong>${optionLetters[oIdx]}</strong> ${opt}</span>
+              </label>
+            `).join("")}
+          </div>
+          <div class="explanation-box" id="exp-${key}"></div>
+        </div>
+      `;
+      itemIdx++;
+    });
+
+    card.innerHTML = `
+      <div class="q-header">
+        <span class="q-num">Question ${qObj.qNum} (Section B)</span>
+        <span class="q-marks">3 Marks</span>
+      </div>
+      <div class="q-text">${qObj.title}</div>
+      ${stepsHtml}
+    `;
+    container.appendChild(card);
+  });
+
+  // SECTION C
+  const secCBanner = document.createElement("div");
+  secCBanner.className = "section-banner sec-group-C";
+  secCBanner.innerHTML = `<h2>SECTION (C) — Step-by-Step Multiple Choice (20 Marks)</h2><p>Questions 12 to 15: Each question has 5 steps (1 Mark per step). Choose the best option for each step.</p>`;
+  container.appendChild(secCBanner);
+
+  secCQuestions.forEach((qObj) => {
+    const card = document.createElement("div");
+    card.className = "q-card sec-group-C";
+    card.id = `qblock_${qObj.qNum}`;
+
+    let stepsHtml = "";
+    qObj.steps.forEach((st, sIdx) => {
+      const key = `item_${itemIdx}`;
+      const stepId = `step_${itemIdx}`;
+      const palId = `pal_${itemIdx}`;
+      const currentIdx = itemIdx;
+      allItems.push({ key, sec: "C", label: `${qObj.qNum}.${sIdx + 1}`, ans: st.ans, exp: st.exp, cardId: stepId, palId });
+
+      const pBtn = document.createElement("button");
+      pBtn.className = "palette-item";
+      pBtn.id = palId;
+      pBtn.textContent = `${qObj.qNum}.${sIdx + 1}`;
+      pBtn.onclick = () => {
+        filterSection("ALL", document.querySelector(".nav-btn"));
+        document.getElementById(stepId).scrollIntoView({ behavior: "smooth", block: "center" });
+      };
+      paletteGrid.appendChild(pBtn);
+
+      stepsHtml += `
+        <div class="step-block" id="${stepId}">
+          <div class="step-title">${st.prompt}</div>
+          <div class="options-list two-col">
+            ${st.opts.map((opt, oIdx) => `
+              <label class="option-label" id="lbl-${key}-${oIdx}">
+                <input type="radio" name="${key}" value="${oIdx}" onchange="selectOption('${key}', ${oIdx}, ${currentIdx})">
+                <span><strong>${optionLetters[oIdx]}</strong> ${opt}</span>
+              </label>
+            `).join("")}
+          </div>
+          <div class="explanation-box" id="exp-${key}"></div>
+        </div>
+      `;
+      itemIdx++;
+    });
+
+    card.innerHTML = `
+      <div class="q-header">
+        <span class="q-num">Question ${qObj.qNum} (Section C)</span>
+        <span class="q-marks">5 Marks</span>
+      </div>
+      <div class="q-text">${qObj.title}</div>
+      ${stepsHtml}
+    `;
+    container.appendChild(card);
+  });
+
+  updateSubmitButtonState();
+}
+
+function selectOption(key, oIdx, itemIdx) {
+  if (examSubmitted) return;
+  userAnswers[key] = oIdx;
+
+  const palBtn = document.getElementById(allItems[itemIdx].palId);
+  if (palBtn) palBtn.className = "palette-item done";
+
+  const cardEl = document.getElementById(allItems[itemIdx].cardId);
+  if (cardEl) cardEl.classList.remove("unanswered-highlight");
+
+  const answeredCount = Object.keys(userAnswers).length;
+  document.getElementById("progressText").textContent = `Answered: ${answeredCount} / ${TOTAL_REQUIRED_ITEMS}`;
+  updateSubmitButtonState();
+}
+
+function updateSubmitButtonState() {
+  const answeredItems = Object.keys(userAnswers).length;
+  const remainingItems = TOTAL_REQUIRED_ITEMS - answeredItems;
+  const submitBtn = document.getElementById("submitExamBtn");
+  const statusBox = document.getElementById("submitValidationStatus");
+
+  if (remainingItems <= 0) {
+    submitBtn.disabled = false;
+    statusBox.textContent = "All 100 items are complete! You may now submit your exam.";
+    statusBox.classList.add("ready");
+  } else {
+    submitBtn.disabled = true;
+    statusBox.textContent = `Incomplete: You must answer every question and step before submitting. Remaining: ${remainingItems} item${remainingItems > 1 ? "s" : ""}.`;
+    statusBox.classList.remove("ready");
+  }
+}
+
+function jumpToFirstUnanswered() {
+  filterSection("ALL", document.querySelector(".nav-btn"));
+  for (let i = 0; i < allItems.length; i++) {
+    const it = allItems[i];
+    if (userAnswers[it.key] === undefined) {
+      const target = document.getElementById(it.cardId);
+      if (target) {
+        target.classList.add("unanswered-highlight");
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      return;
+    }
+  }
+  alert("All 100 items have been answered!");
+}
+
+function startTimer() {
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    totalSeconds--;
+    updateTimerDisplay();
+    if (totalSeconds <= 0) {
+      clearInterval(timerInterval);
+      alert("Time is up! Your examination will now be submitted automatically.");
+      submitExam(true);
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const hrs = Math.floor(totalSeconds / 3600);
+  const mins = Math.floor((totalSeconds % 3600) / 60);
+  const secs = totalSeconds % 60;
+  const formatted =
+    String(hrs).padStart(2, "0") + ":" +
+    String(mins).padStart(2, "0") + ":" +
+    String(secs).padStart(2, "0");
+
+  const display = document.getElementById("timerDisplay");
+  display.textContent = formatted;
+  if (totalSeconds <= 300) {
+    display.classList.add("urgent");
+  }
+}
+
+function togglePalette() {
+  const grid = document.getElementById("paletteGrid");
+  const txt = document.getElementById("paletteToggleText");
+  if (grid.classList.contains("hidden")) {
+    grid.classList.remove("hidden");
+    txt.innerHTML = "Hide Grid &#9650;";
+  } else {
+    grid.classList.add("hidden");
+    txt.innerHTML = "Show Grid &#9660;";
+  }
+}
+
+function filterSection(sec, btn) {
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+
+  ["A", "B", "C"].forEach(s => {
+    document.querySelectorAll(`.sec-group-${s}`).forEach(el => {
+      if (sec === "ALL" || sec === s) {
+        el.classList.remove("hidden");
+      } else {
+        el.classList.add("hidden");
+      }
+    });
+  });
+}
+
+function confirmSubmit() {
+  if (examSubmitted) return;
+  if (Object.keys(userAnswers).length < TOTAL_REQUIRED_ITEMS) {
+    alert("Please complete all 100 items before submitting.");
+    jumpToFirstUnanswered();
+    return;
+  }
+  const msg = isCurrentUserAdmin
+    ? "Submit your Admin exam now and view full answers & explanations?"
+    : "Are you sure you want to submit your exam now? Only your score will be shown.";
+  if (confirm(msg)) {
+    submitExam(false);
+  }
+}
+
+function submitExam(isAutoTimeout = false) {
+  if (examSubmitted) return;
+  if (!isAutoTimeout && Object.keys(userAnswers).length < TOTAL_REQUIRED_ITEMS) {
+    return;
+  }
+
+  examSubmitted = true;
+  clearInterval(timerInterval);
+  stopLocalProctoring();
+
+  let scoreA = 0, scoreB = 0, scoreC = 0;
+
+  allItems.forEach((it) => {
+    const chosen = userAnswers[it.key];
+    document.querySelectorAll(`input[name="${it.key}"]`).forEach(inp => inp.disabled = true);
+    if (chosen === it.ans) {
+      if (it.sec === "A") scoreA += 1;
+      else if (it.sec === "B") scoreB += 1;
+      else if (it.sec === "C") scoreC += 1;
+    }
+  });
+
+  const totalScore = scoreA + scoreB + scoreC;
+  const incorrectMarks = 100 - totalScore;
+  const percentage = ((totalScore / 100) * 100).toFixed(1);
+
+  document.getElementById("correctMarksDisplay").textContent = totalScore;
+  document.getElementById("incorrectMarksDisplay").textContent = incorrectMarks;
+  document.getElementById("percentageDisplay").textContent = percentage + "%";
+
+  document.getElementById("secACorrect").textContent = scoreA;
+  document.getElementById("secAIncorrect").textContent = 50 - scoreA;
+  document.getElementById("secBCorrect").textContent = scoreB;
+  document.getElementById("secBIncorrect").textContent = 30 - scoreB;
+  document.getElementById("secCCorrect").textContent = scoreC;
+  document.getElementById("secCIncorrect").textContent = 20 - scoreC;
+
+  let grade = "";
+  if (totalScore >= 80) grade = "Grade: A (Distinction / Excellent)";
+  else if (totalScore >= 65) grade = "Grade: B (Merit / Good)";
+  else if (totalScore >= 50) grade = "Grade: C (Pass)";
+  else grade = "Grade: F (Needs Improvement)";
+  document.getElementById("gradeBadge").textContent = grade;
+
+  document.getElementById("studentDisplay").textContent =
+    `Candidate: ${currentStudentName} | ID: ${currentStudentId}`;
+
+  const elapsed = (2 * 3600) - totalSeconds;
+  const eMins = Math.floor(elapsed / 60);
+  const eSecs = elapsed % 60;
+  const timeTakenStr = `${eMins}m ${eSecs}s`;
+  document.getElementById("timeTakenText").textContent = `Time Taken: ${eMins} minutes ${eSecs} seconds`;
+
+  const nowStr = new Date().toLocaleString();
+  saveStudentAttemptRecord(currentStudentId, {
+    studentId: currentStudentId,
+    name: currentStudentName,
+    timestamp: nowStr,
+    secA: scoreA,
+    secB: scoreB,
+    secC: scoreC,
+    total: totalScore,
+    timeTaken: timeTakenStr
+  });
+
+  const updatedHistory = getStudentHistory(currentStudentId);
+  const usedCount = updatedHistory.length;
+  const retakeBtn = document.getElementById("retakeBtn");
+
+  if (isCurrentUserAdmin) {
+    document.getElementById("attemptResultInfo").textContent =
+      `Admin Mode — Attempt #${usedCount} Completed (Full Answers & Review Shown Below)`;
+    retakeBtn.textContent = "Log Out / Take Again (Unlimited)";
+  } else {
+    const leftCount = Math.max(0, MAX_ATTEMPTS - usedCount);
+    document.getElementById("attemptResultInfo").textContent =
+      `Attempt ${usedCount} of ${MAX_ATTEMPTS} Completed for ID ${currentStudentId} (${leftCount} Attempt${leftCount === 1 ? "" : "s"} Remaining)`;
+    retakeBtn.textContent = leftCount <= 0
+      ? "Log Out (0 Attempts Left)"
+      : `Log Out / Retake (${leftCount} Attempt Left)`;
+  }
+
+  renderHistoryTables(currentStudentId);
+
+  document.getElementById("submitFooter").classList.add("hidden");
+  document.getElementById("resultScreen").classList.remove("hidden");
+
+  if (isCurrentUserAdmin) {
+    revealAllAnswersAndSolutions();
+  } else {
+    document.getElementById("examWorkspace").classList.add("hidden");
+  }
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function revealAllAnswersAndSolutions() {
+  filterSection("ALL", document.querySelector(".nav-btn"));
+  document.getElementById("findUnansweredBtn").classList.add("hidden");
+
+  allItems.forEach((it) => {
+    const chosen = userAnswers[it.key];
+    const correct = it.ans;
+    const palBtn = document.getElementById(it.palId);
+    const expBox = document.getElementById(`exp-${it.key}`);
+
+    if (expBox) expBox.style.display = "block";
+    const correctLbl = document.getElementById(`lbl-${it.key}-${correct}`);
+    if (correctLbl) correctLbl.classList.add("correct-ans");
+
+    if (chosen === correct) {
+      if (expBox) expBox.innerHTML = `<strong>&#10003; Correct (+1 Mark):</strong> ${it.exp}`;
+      if (palBtn) {
+        palBtn.style.backgroundColor = "#16a34a";
+        palBtn.style.color = "#fff";
+      }
+    } else {
+      if (chosen !== undefined) {
+        const chosenLbl = document.getElementById(`lbl-${it.key}-${chosen}`);
+        if (chosenLbl) chosenLbl.classList.add("wrong-ans");
+      }
+      if (expBox) {
+        expBox.classList.add("wrong-exp");
+        expBox.innerHTML = `<strong>&#10007; ${chosen === undefined ? "Unanswered" : "Incorrect"} (0 Marks) &mdash; Correct Answer: ${optionLetters[correct]}</strong><br>${it.exp}`;
+      }
+      if (palBtn) {
+        palBtn.style.backgroundColor = "#dc2626";
+        palBtn.style.color = "#fff";
+      }
+    }
+  });
+
+  document.getElementById("scrollToReviewBtn").classList.remove("hidden");
+  document.getElementById("examWorkspace").classList.remove("hidden");
+}
+
+function scrollToReview() {
+  document.getElementById("examWorkspace").scrollIntoView({ behavior: "smooth" });
+}
+
+
+// Local practice proctoring demo. This is not secure or authoritative surveillance.
+let proctorStream = null, proctorAudioContext = null, proctorAnalyser = null;
+let proctorAnimationFrame = null, faceCheckTimer = null, faceDetector = null;
+let proctorFlags = [], lastSoundFlagAt = 0, lastFaceFlagAt = 0, reviewPauseShown = false;
+
+function addProctorFlag(message) {
+  if (examSubmitted) return;
+  proctorFlags.push({ message, time: new Date().toLocaleTimeString() });
+  document.getElementById("warningCount").textContent = `Review flags: ${proctorFlags.length}`;
+  document.getElementById("proctorStatus").textContent = "Attention required";
+  document.getElementById("proctorStatus").style.background = "#fef3c7";
+  document.getElementById("proctorStatus").style.color = "#92400e";
+  document.getElementById("proctorLog").innerHTML = proctorFlags.slice(-12).map(x =>
+    `<div style="padding:3px 0;border-bottom:1px solid #e2e8f0">${escapeHtml(x.time)} — ${escapeHtml(x.message)}</div>`
+  ).join("");
+  if (proctorFlags.length >= 3 && !reviewPauseShown) {
+    reviewPauseShown = true;
+    if (timerInterval) clearInterval(timerInterval);
+    document.getElementById("proctorStatus").textContent = "Paused for review";
+    alert("Practice exam paused after multiple monitoring warnings. This is not an automatic rejection. Press OK to continue.");
+    reviewPauseShown = false;
+    startTimer();
+  }
+}
+async function startLocalProctoring() {
+  // Browser focus checks can work even when a local file cannot access camera/microphone.
+  document.addEventListener("visibilitychange", onVisibilityChange);
+  window.addEventListener("blur", onWindowBlur);
+  document.addEventListener("fullscreenchange", onFullscreenChange);
+
+  try {
+    if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      throw new Error("Camera/microphone require a secure HTTPS website or supported secure context.");
+    }
+    proctorStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: "user" }, audio: { echoCancellation: true, noiseSuppression: true }
+    });
+    document.getElementById("proctorVideo").srcObject = proctorStream;
+    document.getElementById("cameraStatus").textContent = "Camera: connected (live preview only)";
+    document.getElementById("micStatus").textContent = "Microphone: connected (sound level only; no recording)";
+    setupAudioLevelMonitor(); setupFacePresenceCheck();
+    return true;
+  } catch (err) {
+    document.getElementById("cameraStatus").textContent = "Camera: unavailable in this browser/file context";
+    document.getElementById("micStatus").textContent = "Microphone: unavailable; sound checks disabled";
+    document.getElementById("faceStatus").textContent = "Face check: unavailable";
+    const status = document.getElementById("proctorStatus");
+    if (status) status.textContent = "Practice mode — camera/mic checks unavailable";
+    return false;
+  }
+}
+function setupAudioLevelMonitor() {
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) {
+    document.getElementById("micStatus").textContent = "Microphone connected; audio analysis unsupported.";
+    return;
+  }
+  proctorAudioContext = new AudioCtx();
+  const source = proctorAudioContext.createMediaStreamSource(proctorStream);
+  proctorAnalyser = proctorAudioContext.createAnalyser(); proctorAnalyser.fftSize = 512;
+  source.connect(proctorAnalyser);
+  const data = new Uint8Array(proctorAnalyser.fftSize);
+  const checkSound = () => {
+    if (!proctorAnalyser || examSubmitted) return;
+    proctorAnalyser.getByteTimeDomainData(data);
+    let sum = 0;
+    for (let i = 0; i < data.length; i++) { const v = (data[i] - 128) / 128; sum += v * v; }
+    const rms = Math.sqrt(sum / data.length), now = Date.now();
+    if (rms > 0.12 && now - lastSoundFlagAt > 12000) {
+      lastSoundFlagAt = now;
+      addProctorFlag("High background sound level detected (may be ordinary noise).");
+    }
+    proctorAnimationFrame = requestAnimationFrame(checkSound);
+  };
+  checkSound();
+}
+function setupFacePresenceCheck() {
+  if (!("FaceDetector" in window)) {
+    document.getElementById("faceStatus").textContent = "Face check: browser face detection unsupported; live camera preview only.";
+    return;
+  }
+  try {
+    faceDetector = new FaceDetector({ fastMode: true, maxDetectedFaces: 3 });
+    document.getElementById("faceStatus").textContent = "Face check: presence only; head direction/gaze is not assessed.";
+    const video = document.getElementById("proctorVideo");
+    faceCheckTimer = setInterval(async () => {
+      if (!video.videoWidth || examSubmitted) return;
+      try {
+        const faces = await faceDetector.detect(video), now = Date.now();
+        if (faces.length === 0 && now - lastFaceFlagAt > 10000) {
+          lastFaceFlagAt = now; addProctorFlag("No face detected in camera frame.");
+        } else if (faces.length > 1 && now - lastFaceFlagAt > 10000) {
+          lastFaceFlagAt = now; addProctorFlag("More than one face detected in camera frame.");
+        }
+      } catch (_) {}
+    }, 3000);
+  } catch (_) { document.getElementById("faceStatus").textContent = "Face check unavailable; camera preview only."; }
+}
+function onVisibilityChange() { if (document.hidden) addProctorFlag("Exam tab/app moved to the background."); }
+function onWindowBlur() { addProctorFlag("Exam window lost focus."); }
+function onFullscreenChange() { if (!document.fullscreenElement) addProctorFlag("Fullscreen mode exited."); }
+function stopLocalProctoring() {
+  if (proctorAnimationFrame) cancelAnimationFrame(proctorAnimationFrame);
+  if (faceCheckTimer) clearInterval(faceCheckTimer);
+  if (proctorAudioContext) proctorAudioContext.close().catch(() => {});
+  if (proctorStream) proctorStream.getTracks().forEach(track => track.stop());
+  document.removeEventListener("visibilitychange", onVisibilityChange);
+  window.removeEventListener("blur", onWindowBlur);
+  document.removeEventListener("fullscreenchange", onFullscreenChange);
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  const idInputField = document.getElementById("studentIdInput");
+  if (idInputField) {
+    idInputField.addEventListener("input", (e) => {
+      const val = e.target.value.trim().toUpperCase();
+      if (validStudents[val]) {
+        renderHistoryTables(val);
+      } else {
+        renderHistoryTables(null);
+      }
+    });
+  }
+});
+</script>
+</body>
+</html>
